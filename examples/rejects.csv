@@ -1,0 +1,5 @@
+row_no,legacy_id,reason,ID,Title,Section,Priority,Type,Preconditions,Steps,Expected Result,Refs,Created By
+11,LEG-1010,missing title,LEG-1010,,Checkout > Promo codes,Low,Functional,,1. Enter an empty code,Nothing happens,,j.lee
+12,,missing legacy ID,,Orphan test with no ID,Checkout,Low,Functional,,1. Open checkout,Checkout is displayed,,j.lee
+13,LEG-1012,no steps,LEG-1012,Test with no steps,Checkout,Medium,Functional,,,Something should happen,,j.lee
+15,LEG-1001,duplicate legacy ID (first seen on row 2),LEG-1001,Duplicate of the first login test,Login,High,Functional,,1. Open the login page,Page is displayed,,j.lee

@@ -1,0 +1,531 @@
+{
+  "project": "BookIt (synthetic example)",
+  "folders": [
+    {
+      "id": "F001",
+      "path": "Booking/Confirmation"
+    },
+    {
+      "id": "F002",
+      "path": "Booking/Seat selection"
+    },
+    {
+      "id": "F003",
+      "path": "Catalogue"
+    },
+    {
+      "id": "F004",
+      "path": "Checkout/Payment"
+    },
+    {
+      "id": "F005",
+      "path": "Checkout/Promo codes"
+    },
+    {
+      "id": "F006",
+      "path": "Login"
+    },
+    {
+      "id": "F007",
+      "path": "Refunds"
+    },
+    {
+      "id": "F008",
+      "path": "Unsorted"
+    }
+  ],
+  "test_cases": [
+    {
+      "external_key": "LEG-1001",
+      "name": "Log in with valid credentials",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Registered user exists",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the login page",
+          "expected": "Login page is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Enter valid email and password",
+          "expected": "Fields accept input"
+        },
+        {
+          "index": 3,
+          "action": "Click Log in",
+          "expected": "User lands on the home page"
+        }
+      ],
+      "refs": [
+        "BOOK-11"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F006"
+    },
+    {
+      "external_key": "LEG-1002",
+      "name": "Log in with wrong password",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Registered user exists",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the login page",
+          "expected": ""
+        },
+        {
+          "index": 2,
+          "action": "Enter a valid email and a wrong password",
+          "expected": ""
+        },
+        {
+          "index": 3,
+          "action": "Click Log in",
+          "expected": "Error 'Incorrect password' is shown"
+        }
+      ],
+      "refs": [
+        "BOOK-11"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F006"
+    },
+    {
+      "external_key": "LEG-1003",
+      "name": "Log in & stay signed in",
+      "priority": "medium",
+      "type": "regression",
+      "preconditions": "",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the login page",
+          "expected": "Login page is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Tick Remember me",
+          "expected": "Box is ticked"
+        },
+        {
+          "index": 3,
+          "action": "Log in",
+          "expected": "Session survives a browser restart"
+        }
+      ],
+      "refs": [],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F006"
+    },
+    {
+      "external_key": "LEG-1004",
+      "name": "Select 6 seats",
+      "priority": "critical",
+      "type": "smoke",
+      "preconditions": "Event with 50 free seats",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the seat map",
+          "expected": "Seat map is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Select 6 seats",
+          "expected": "All 6 seats are highlighted"
+        }
+      ],
+      "refs": [
+        "BOOK-21"
+      ],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F002"
+    },
+    {
+      "external_key": "LEG-1005",
+      "name": "Seventh seat is rejected",
+      "priority": "medium",
+      "type": "functional",
+      "preconditions": "Event with 50 free seats",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Select 6 seats",
+          "expected": "6 seats highlighted"
+        },
+        {
+          "index": 2,
+          "action": "Select a 7th seat",
+          "expected": "Error 'Maximum 6 seats per booking' is shown"
+        }
+      ],
+      "refs": [
+        "BOOK-21"
+      ],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F002"
+    },
+    {
+      "external_key": "LEG-1006",
+      "name": "Seat hold expires after 15 minutes",
+      "priority": "medium",
+      "type": "functional",
+      "preconditions": "One seat selected",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Wait 14 minutes and check the seat it should still be held",
+          "expected": "Seat is still held"
+        },
+        {
+          "index": 2,
+          "action": "Wait until 16 minutes have passed",
+          "expected": "Seat is released"
+        }
+      ],
+      "refs": [
+        "BOOK-22"
+      ],
+      "custom": {
+        "legacy_created_by": "j.lee"
+      },
+      "folder_id": "F002"
+    },
+    {
+      "external_key": "LEG-1007",
+      "name": "Apply a valid promo code",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Cart with one item",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open checkout",
+          "expected": "Checkout is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Enter code SAVE10",
+          "expected": "Code is accepted"
+        },
+        {
+          "index": 3,
+          "action": "Click Apply",
+          "expected": "Total is reduced by 10%"
+        }
+      ],
+      "refs": [
+        "BOOK-31"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F005"
+    },
+    {
+      "external_key": "LEG-1008",
+      "name": "Apply an expired promo code",
+      "priority": "medium",
+      "type": "functional",
+      "preconditions": "Cart with one item",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open checkout",
+          "expected": "Checkout is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Enter code OLD2020",
+          "expected": "Error 'This code has expired' is shown"
+        },
+        {
+          "index": 3,
+          "action": "Click Apply",
+          "expected": "Total is unchanged"
+        }
+      ],
+      "refs": [
+        "BOOK-31"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F005"
+    },
+    {
+      "external_key": "LEG-1009",
+      "name": "Apply a valid promo code",
+      "priority": "low",
+      "type": "functional",
+      "preconditions": "Cart with one item",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Enter code SAVE10 twice",
+          "expected": "Second entry is ignored"
+        }
+      ],
+      "refs": [],
+      "custom": {
+        "legacy_created_by": "j.lee"
+      },
+      "folder_id": "F005"
+    },
+    {
+      "external_key": "LEG-1013",
+      "name": "Verify that a user who has added several seats from different rows of the seat map can still comp...",
+      "priority": "medium",
+      "type": "regression",
+      "preconditions": "Event with 50 free seats",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Select seats in rows A, C and E",
+          "expected": "Seats highlighted"
+        },
+        {
+          "index": 2,
+          "action": "Pay by card",
+          "expected": "Payment succeeds"
+        },
+        {
+          "index": 3,
+          "action": "Open the confirmation page",
+          "expected": "All seats are listed"
+        }
+      ],
+      "refs": [
+        "BOOK-23"
+      ],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F002"
+    },
+    {
+      "external_key": "LEG-1015",
+      "name": "Pay by card",
+      "priority": "critical",
+      "type": "smoke",
+      "preconditions": "Cart with one item",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open checkout",
+          "expected": "Checkout is displayed"
+        },
+        {
+          "index": 2,
+          "action": "Choose Card",
+          "expected": "Card form is shown"
+        },
+        {
+          "index": 3,
+          "action": "Enter valid card details",
+          "expected": ""
+        },
+        {
+          "index": 4,
+          "action": "Click Pay",
+          "expected": ""
+        }
+      ],
+      "refs": [
+        "BOOK-41"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F004"
+    },
+    {
+      "external_key": "LEG-1016",
+      "name": "Pay with gift voucher",
+      "priority": "low",
+      "type": "functional",
+      "preconditions": "Valid voucher",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Choose Gift voucher",
+          "expected": "Voucher form is shown"
+        },
+        {
+          "index": 2,
+          "action": "Enter the voucher code",
+          "expected": "Voucher value is deducted\nRemaining total is shown"
+        }
+      ],
+      "refs": [
+        "BOOK-41"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F004"
+    },
+    {
+      "external_key": "LEG-1017",
+      "name": "Menu loads with accents: crème brûlée",
+      "priority": "medium",
+      "type": "functional",
+      "preconditions": "",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the menu page",
+          "expected": ""
+        },
+        {
+          "index": 2,
+          "action": "Check the item list",
+          "expected": "Items are listed with accents intact"
+        }
+      ],
+      "refs": [],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F003"
+    },
+    {
+      "external_key": "LEG-1018",
+      "name": "Refund within 24 hours",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Booking made 2 days before the event",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open My bookings",
+          "expected": ""
+        },
+        {
+          "index": 2,
+          "action": "Click Cancel",
+          "expected": ""
+        },
+        {
+          "index": 3,
+          "action": "Confirm",
+          "expected": ""
+        }
+      ],
+      "refs": [
+        "BOOK-51"
+      ],
+      "custom": {
+        "legacy_created_by": "j.lee"
+      },
+      "folder_id": "F007"
+    },
+    {
+      "external_key": "LEG-1019",
+      "name": "Refund after 24 hours is refused",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Booking for tomorrow",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open My bookings",
+          "expected": "Booking is shown"
+        },
+        {
+          "index": 2,
+          "action": "Click Cancel",
+          "expected": "Message 'Refund not available' is shown"
+        }
+      ],
+      "refs": [
+        "BOOK-51"
+      ],
+      "custom": {
+        "legacy_created_by": "j.lee"
+      },
+      "folder_id": "F008"
+    },
+    {
+      "external_key": "LEG-1020",
+      "name": "Confirmation email contains booking reference",
+      "priority": "high",
+      "type": "functional",
+      "preconditions": "Completed booking",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the confirmation email",
+          "expected": "Email contains the reference and seat numbers"
+        }
+      ],
+      "refs": [
+        "BOOK-61",
+        "BOOK-62",
+        "BOOK-63"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F001"
+    },
+    {
+      "external_key": "LEG-1021",
+      "name": "Email arrives within 2 minutes",
+      "priority": "medium",
+      "type": "performance",
+      "preconditions": "Completed booking",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Complete a payment",
+          "expected": "Payment succeeds"
+        },
+        {
+          "index": 2,
+          "action": "Time the arrival of the email",
+          "expected": "Email arrives in under 2 minutes"
+        }
+      ],
+      "refs": [
+        "BOOK-61"
+      ],
+      "custom": {
+        "legacy_created_by": "a.rivera"
+      },
+      "folder_id": "F001"
+    },
+    {
+      "external_key": "LEG-1022",
+      "name": "Seat map shows accessible seats",
+      "priority": "low",
+      "type": "functional",
+      "preconditions": "",
+      "steps": [
+        {
+          "index": 1,
+          "action": "Open the seat map",
+          "expected": "Accessible seats are marked"
+        }
+      ],
+      "refs": [],
+      "custom": {
+        "legacy_created_by": "s.chen"
+      },
+      "folder_id": "F002"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "target_project": "BookIt (synthetic example)",
+  "columns": {
+    "id": "ID",
+    "title": "Title",
+    "section": "Section",
+    "priority": "Priority",
+    "type": "Type",
+    "preconditions": "Preconditions",
+    "steps": "Steps",
+    "expected": "Expected Result",
+    "refs": "Refs",
+    "created_by": "Created By"
+  },
+  "folder_separators": [">", "/", "\\"],
+  "priority_map": {"critical": "critical", "high": "high", "medium": "medium", "low": "low"},
+  "type_map": {"functional": "functional", "regression": "regression", "smoke": "smoke", "performance": "performance"},
+  "default_priority": "medium",
+  "default_type": "functional",
+  "max_title_length": 100,
+  "require_steps": true
+}

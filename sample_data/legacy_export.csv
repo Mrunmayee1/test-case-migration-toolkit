@@ -1,0 +1,62 @@
+ID,Title,Section,Priority,Type,Preconditions,Steps,Expected Result,Refs,Created By
+LEG-1001,Log in with valid credentials,Login,High,Functional,Registered user exists,"1. Open the login page
+2. Enter valid email and password
+3. Click Log in","1. Login page is displayed
+2. Fields accept input
+3. User lands on the home page",BOOK-11,a.rivera
+LEG-1002,Log in with wrong password,Login,High,Functional,Registered user exists,"1. Open the login page
+2. Enter a valid email and a wrong password
+3. Click Log in",Error 'Incorrect password' is shown,BOOK-11,a.rivera
+LEG-1003,Log in &amp; stay signed in,Login,Medium,Regression,,1. Open the login page<br>2. Tick <b>Remember me</b><br>3. Log in,1. Login page is displayed<br>2. Box is ticked<br>3. Session survives a browser restart,,s.chen
+LEG-1004,Select 6 seats,Booking > Seat selection,Critical,Smoke,Event with 50 free seats,"1. Open the seat map
+2. Select 6 seats","1. Seat map is displayed
+2. All 6 seats are highlighted",BOOK-21,s.chen
+LEG-1005,Seventh seat is rejected,Booking/Seat selection,Highest,Functional,Event with 50 free seats,"1. Select 6 seats
+2. Select a 7th seat","1. 6 seats highlighted
+2. Error 'Maximum 6 seats per booking' is shown",BOOK-21,s.chen
+LEG-1006,Seat hold expires after 15 minutes,  Booking >  Seat selection ,Medium,Functional,One seat selected,"1. Wait 14 minutes and check the seat
+it should still be held
+2. Wait until 16 minutes have passed","1. Seat is still held
+2. Seat is released",BOOK-22,j.lee
+LEG-1007,Apply a valid promo code,Checkout > Promo codes,High,Functional,Cart with one item,"1. Open checkout
+2. Enter code SAVE10
+3. Click Apply","1. Checkout is displayed
+2. Code is accepted
+3. Total is reduced by 10%",BOOK-31,a.rivera
+LEG-1008,Apply an expired promo code,Checkout > Promo codes,,Functional,Cart with one item,"1. Open checkout
+2. Enter code OLD2020
+3. Click Apply","1. Checkout is displayed
+2. Error 'This code has expired' is shown
+3. Total is unchanged",BOOK-31,a.rivera
+LEG-1009,Apply a valid promo code,Checkout > Promo codes,Low,Functional,Cart with one item,1. Enter code SAVE10 twice,Second entry is ignored,,j.lee
+LEG-1010,,Checkout > Promo codes,Low,Functional,,1. Enter an empty code,Nothing happens,,j.lee
+,Orphan test with no ID,Checkout,Low,Functional,,1. Open checkout,Checkout is displayed,,j.lee
+LEG-1012,Test with no steps,Checkout,Medium,Functional,,,Something should happen,,j.lee
+LEG-1013,Verify that a user who has added several seats from different rows of the seat map can still complete the booking and receive confirmation,Booking > Seat selection,Medium,Regression,Event with 50 free seats,"1. Select seats in rows A, C and E
+2. Pay by card
+3. Open the confirmation page","1. Seats highlighted
+2. Payment succeeds
+3. All seats are listed",BOOK-23,s.chen
+LEG-1001,Duplicate of the first login test,Login,High,Functional,,1. Open the login page,Page is displayed,,j.lee
+LEG-1015,Pay by card,Checkout > Payment,Critical,Smoke,Cart with one item,"1. Open checkout
+2. Choose Card
+3. Enter valid card details
+4. Click Pay","1. Checkout is displayed
+2. Card form is shown",BOOK-41,a.rivera
+LEG-1016,Pay with gift voucher,Checkout > Payment,Low,Exploratory,Valid voucher,"1. Choose Gift voucher
+2. Enter the voucher code","1. Voucher form is shown
+2. Voucher value is deducted
+3. Remaining total is shown",BOOK-41,a.rivera
+LEG-1017,Menu loads with accents: crème brûlée,Catalogue,Medium,Functional,,"Open the menu page
+Check the item list",Items are listed with accents intact,,s.chen
+LEG-1018,Refund within 24 hours,Refunds,High,Functional,Booking made 2 days before the event,"1. Open My bookings
+2. Click Cancel
+3. Confirm",,BOOK-51,j.lee
+LEG-1019,Refund after 24 hours is refused,,High,Functional,Booking for tomorrow,"1. Open My bookings
+2. Click Cancel","1. Booking is shown
+2. Message 'Refund not available' is shown",BOOK-51,j.lee
+LEG-1020,Confirmation email contains booking reference,Booking > Confirmation,High,Functional,Completed booking,1. Open the confirmation email,1. Email contains the reference and seat numbers,"BOOK-61, BOOK-62; BOOK-63",a.rivera
+LEG-1021,Email arrives within 2 minutes,Booking > Confirmation,Medium,Performance,Completed booking,"1. Complete a payment
+2. Time the arrival of the email","1. Payment succeeds
+2. Email arrives in under 2 minutes",BOOK-61,a.rivera
+LEG-1022,Seat map shows accessible seats,Booking > Seat selection,Low,Functional,,1. Open the seat map,1. Accessible seats are marked,,s.chen
